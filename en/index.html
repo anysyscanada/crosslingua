@@ -229,6 +229,13 @@ footer a{color:#fff}
  .sample-tabs button{padding:7px 13px;font-size:13.5px}
  .hero{padding-top:26px}
 }
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:1200;background:var(--navy);color:#fff;padding:12px 0;box-shadow:0 -2px 12px rgba(16,42,67,.25)}
+.cookie-banner[hidden]{display:none}
+.cookie-banner .container{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cookie-banner p{margin:0;font-size:13.5px;line-height:1.6;flex:1 1 300px}
+.cookie-banner a{color:#e8c877;text-decoration:underline}
+.cookie-btn{flex:none;background:var(--gold);color:#fff;border:none;padding:8px 22px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
+.cookie-btn:hover{opacity:.9}
 </style>
 </head>
 <body>
@@ -698,6 +705,10 @@ label_name:"Full name", label_email:"Email", label_service:"Service required",
 opt1:"Proofreading — Basic", opt2:"Scientific Editing — Advanced", opt3:"Medical Translation (JP→EN)", opt4:"Other",
 label_words:"Word count (optional)", label_msg:"Message — journal name, deadline, and any notes",
 consent:"I agree to the Privacy Policy. The information I send will be used only to prepare my quote and contact me.",
+cookie_t1:"This site uses cookies for analytics (Google Analytics). See our ",
+cookie_link:"Privacy Policy",
+cookie_t2:" for details.",
+cookie_btn:"Accept",
 privacy_title:"Privacy Policy",
 privacy_intro:"Cross Lingua Solutions (\"we\") treats your personal information, and the confidentiality of the manuscripts you entrust to us, as a core responsibility, and handles both in accordance with the policy below.",
 privacy_h1:"Information we collect", privacy_b1:"When you enquire or request a quote, we receive your name, email address, affiliation (optional), the service you are interested in, and the content of your manuscript. Credit card details are processed by the payment provider; we do not store them.",
@@ -812,6 +823,15 @@ if(location.hash==='#privacy'){var d=document.getElementById('privacy');if(d){d.
   if(toggleBtn) toggleBtn.addEventListener('click',function(){ setTimeout(calc,0); });
   calc();
 })();
+</script>
+<div class="cookie-banner" id="cookieBanner" hidden>
+  <div class="container">
+    <p><span data-i18n="cookie_t1">This site uses cookies for analytics (Google Analytics). See our </span><a href="#privacy" id="cookiePrivacyLink" data-i18n="cookie_link">Privacy Policy</a><span data-i18n="cookie_t2"> for details.</span></p>
+    <button class="cookie-btn" id="cookieAccept" type="button" data-i18n="cookie_btn">Accept</button>
+  </div>
+</div>
+<script>
+(function(){try{var b=document.getElementById('cookieBanner');if(!b)return;if(!localStorage.getItem('cl_cookie_ok')){b.hidden=false;}document.getElementById('cookieAccept').addEventListener('click',function(){try{localStorage.setItem('cl_cookie_ok','1');}catch(e){}b.hidden=true;});var l=document.getElementById('cookiePrivacyLink');if(l){l.addEventListener('click',function(){var d=document.getElementById('privacy');if(d){d.open=true;}});}}catch(e){}})();
 </script>
 </body>
 </html>
