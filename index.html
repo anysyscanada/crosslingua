@@ -14,8 +14,12 @@
 <meta property="og:description" content="医師・研究者の英語論文投稿をサポート。医学に精通したネイティブ編集者による英文校正（ベーシック10円／単語〜、アドバンス15円／単語〜）と日英医学翻訳。抄録は一律料金。ご納得いただいてからはじめてお支払い。">
 <meta property="og:url" content="https://crosslinguasolutions.com/">
 <meta property="og:image" content="https://crosslinguasolutions.com/images/hero.webp">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FWBCGKCKFX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FWBCGKCKFX');</script>
+<script>
+(function(){var declined=false;try{declined=localStorage.getItem('cl_cookie_choice')==='declined';}catch(e){}
+if(declined){window['ga-disable-G-FWBCGKCKFX']=true;return;}
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-FWBCGKCKFX';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-FWBCGKCKFX');})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -218,6 +222,8 @@ footer a{color:#fff}
 .cookie-banner a{color:#e8c877;text-decoration:underline}
 .cookie-btn{flex:none;background:var(--gold);color:#fff;border:none;padding:8px 22px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
 .cookie-btn:hover{opacity:.9}
+.cookie-btn-decline{flex:none;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65);padding:8px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
+.cookie-btn-decline:hover{border-color:#fff}
 </style>
 </head>
 <body>
@@ -554,7 +560,7 @@ footer a{color:#fff}
       <h4 data-i18n="privacy_h5">保管と海外での取り扱い</h4>
       <p class="muted" data-i18n="privacy_b5">当方の運営拠点はカナダ（ブリティッシュコロンビア州）です。お預かりした情報はカナダで保管・処理され、PIPA（同州の個人情報保護法）等に準拠して管理します。情報は業務と会計処理に必要な期間保管し、不要となったものは適切に削除します。</p>
       <h4 data-i18n="privacy_h6">Cookieとアクセス解析</h4>
-      <p class="muted" data-i18n="privacy_b6">当サイトではGoogle Analyticsを使用し、Cookieによる匿名の利用状況データを収集しています。このデータはサイトの改善のために使用し、個人を特定する目的では使用しません。</p>
+      <p class="muted" data-i18n="privacy_b6">当サイトではGoogle Analyticsを使用し、Cookieによる匿名の利用状況データを収集しています。このデータはサイトの改善のために使用し、個人を特定する目的では使用しません。クッキー通知で「同意しない」を選択された場合、お客様の訪問についてGoogle Analyticsは無効となり、解析用のCookieは設定されません。</p>
       <h4 data-i18n="privacy_h7">開示・訂正・削除のご請求</h4>
       <p class="muted" data-i18n="privacy_b7">ご本人からの個人情報の開示、訂正、削除のご請求には、ご本人確認のうえ対応いたします。ご請求や本ポリシーに関するお問い合わせは、お問い合わせフォームからご連絡ください。本ポリシーを変更する場合は、当サイトに掲載します。</p>
     </details>
@@ -691,6 +697,7 @@ cookie_t1:"This site uses cookies for analytics (Google Analytics). See our ",
 cookie_link:"Privacy Policy",
 cookie_t2:" for details.",
 cookie_btn:"Accept",
+cookie_btn_decline:"Decline",
 privacy_title:"Privacy Policy",
 privacy_intro:"Cross Lingua Solutions (\"we\") treats your personal information, and the confidentiality of the manuscripts you entrust to us, as a core responsibility, and handles both in accordance with the policy below.",
 privacy_h1:"Information we collect", privacy_b1:"When you enquire or request a quote, we receive your name, email address, affiliation (optional), the service you are interested in, and the content of your manuscript. Credit card details are processed by the payment provider; we do not store them.",
@@ -698,7 +705,7 @@ privacy_h2:"How we use it", privacy_b2:"We use the information we receive only t
 privacy_h3:"Your manuscript", privacy_b3:"Manuscripts are treated as confidential. We never use them for any purpose other than the work, never publish them, and never disclose them to third parties unconnected with the work. A manuscript is shared only with the editor or translator assigned to it, who is bound by confidentiality obligations.",
 privacy_h4:"Sharing with third parties", privacy_b4:"We do not provide personal information to third parties without your consent, except where required by law.",
 privacy_h5:"Storage and overseas handling", privacy_b5:"We are based in British Columbia, Canada. Information you send is stored and processed in Canada and managed in accordance with PIPA (the province's Personal Information Protection Act) and other applicable laws. We keep information for as long as needed for the work and for accounting, and delete it appropriately when it is no longer needed.",
-privacy_h6:"Cookies and analytics", privacy_b6:"This site uses Google Analytics, which collects anonymous usage data via cookies. This data is used to improve the site, not to identify individuals.",
+privacy_h6:"Cookies and analytics", privacy_b6:"This site uses Google Analytics, which collects anonymous usage data via cookies. This data is used to improve the site, not to identify individuals. If you choose Decline in the cookie notice, Google Analytics is switched off for your visits and no analytics cookies are set.",
 privacy_h7:"Access, correction and deletion requests", privacy_b7:"If you ask us to disclose, correct or delete your personal information, we will respond after verifying your identity. Please send requests, and any questions about this policy, via the enquiry form. Any changes to this policy will be posted on this site.",
 status_sending:"Sending…", status_ok:"Thank you — your request has been sent. We will reply within one business day.",
 status_err:"Your request could not be sent. Please try again in a little while.",
@@ -809,11 +816,20 @@ if(location.hash==='#privacy'){var d=document.getElementById('privacy');if(d){d.
 <div class="cookie-banner" id="cookieBanner" hidden>
   <div class="container">
     <p><span data-i18n="cookie_t1">当サイトでは、アクセス解析（Google Analytics）のため Cookie を使用しています。詳しくは</span><a href="#privacy" id="cookiePrivacyLink" data-i18n="cookie_link">プライバシーポリシー</a><span data-i18n="cookie_t2">をご覧ください。</span></p>
+    <button class="cookie-btn-decline" id="cookieDecline" type="button" data-i18n="cookie_btn_decline">同意しない</button>
     <button class="cookie-btn" id="cookieAccept" type="button" data-i18n="cookie_btn">同意する</button>
   </div>
 </div>
 <script>
-(function(){try{var b=document.getElementById('cookieBanner');if(!b)return;if(!localStorage.getItem('cl_cookie_ok')){b.hidden=false;}document.getElementById('cookieAccept').addEventListener('click',function(){try{localStorage.setItem('cl_cookie_ok','1');}catch(e){}b.hidden=true;});var l=document.getElementById('cookiePrivacyLink');if(l){l.addEventListener('click',function(){var d=document.getElementById('privacy');if(d){d.open=true;}});}}catch(e){}})();
+(function(){var b=document.getElementById('cookieBanner');if(!b)return;
+function getChoice(){try{var c=localStorage.getItem('cl_cookie_choice');if(c)return c;if(localStorage.getItem('cl_cookie_ok'))return 'accepted';}catch(e){}return null;}
+function setChoice(v){try{localStorage.setItem('cl_cookie_choice',v);localStorage.removeItem('cl_cookie_ok');}catch(e){}}
+if(!getChoice()){b.hidden=false;}
+document.getElementById('cookieAccept').addEventListener('click',function(){setChoice('accepted');b.hidden=true;});
+document.getElementById('cookieDecline').addEventListener('click',function(){setChoice('declined');window['ga-disable-G-FWBCGKCKFX']=true;
+try{document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0||n.indexOf('_gid')===0||n.indexOf('_gat')===0){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.crosslinguasolutions.com';}});}catch(e){}
+b.hidden=true;});
+var l=document.getElementById('cookiePrivacyLink');if(l){l.addEventListener('click',function(){var d=document.getElementById('privacy');if(d){d.open=true;}});}})();
 </script>
 </body>
 </html>
