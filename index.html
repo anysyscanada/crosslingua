@@ -66,10 +66,14 @@ h1,h2,h3,.serif{font-family:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu
 .topbar{background:var(--navy);color:#dbe4ee;font-size:13px;padding:6px 0}
 .topbar .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .topbar a{color:#fff}
-.promo-bar{background:var(--gold);color:var(--navy);font-size:13.5px;font-weight:600;padding:8px 0;text-align:center}
+.promo-bar{background:linear-gradient(90deg,#9a6b14,#d9a92c 50%,#9a6b14);color:#fff;font-size:15px;font-weight:700;padding:10px 0;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .promo-bar[hidden]{display:none}
 .promo-bar .container{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
-.promo-cd{background:rgba(16,42,67,.88);color:#fff;padding:2px 10px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+.promo-off{background:var(--navy);color:#f2c14e;padding:1px 8px;border-radius:6px;font-size:16px;letter-spacing:.5px;transform:rotate(-2deg);display:inline-block;text-shadow:none}
+.promo-cd{background:#fff;color:var(--navy);padding:3px 12px;border-radius:999px;font-size:13.5px;font-weight:800;white-space:nowrap;text-shadow:none;animation:promoPulse 2s ease-in-out infinite}
+@keyframes promoPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.promo-cd{animation:none}}
+@media (max-width:640px){.promo-bar{font-size:13.5px}.promo-off{font-size:14.5px}}
 header{background:#fff;position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line);box-shadow:0 1px 8px rgba(16,42,67,.05)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px}
 .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:24px;color:var(--navy);letter-spacing:.3px}
@@ -233,7 +237,7 @@ footer a{color:#fff}
 <body>
 <a id="top" aria-hidden="true"></a>
 <div class="topbar"><div class="container"><span data-i18n="topbar_l">医学論文の英文校正・翻訳サービス</span><span><a href="#contact" style="color:#fff"><span data-i18n="topbar_r">お問い合わせ</span></a></span></div></div>
-<div class="promo-bar" id="promoBar"><div class="container"><span data-i18n="promo_text">年末年始キャンペーン実施中：12月31日までにご依頼いただいたお客様は、全サービス25%OFF（お見積り総額から割引）</span><span class="promo-cd" id="promoCd"></span></div></div>
+<div class="promo-bar" id="promoBar"><div class="container"><span><span data-i18n="promo_text_a">年末年始キャンペーン実施中：12月31日までにご依頼いただいたお客様は、全サービス</span><span class="promo-off">25%OFF</span><span data-i18n="promo_text_b">（お見積り総額から割引）</span></span><span class="promo-cd" id="promoCd"></span></div></div>
 <header>
   <div class="container nav">
     <a class="brand" href="#top">Cross<span> </span>Lingua Solutions<small data-i18n="brand_sub">Medical Translation &amp; Scientific Editing</small></a>
@@ -586,7 +590,7 @@ footer a{color:#fff}
 document.getElementById('year').textContent = new Date().getFullYear();
 const EN = {
 topbar_l:"English editing and translation for medical manuscripts, clinical documents, and pharmaceutical materials", topbar_r:"Contact",
-promo_text:"Holiday offer: 25% off all services for requests received by December 31 (discount applied to your quoted total)",
+promo_text_a:"Holiday offer: ", promo_text_b:" all services for requests received by December 31 (discount applied to your quoted total)",
 brand_sub:"Medical Translation & Scientific Editing",
 nav_services:"Services", nav_pricing:"Pricing", nav_process:"Process", nav_faq:"FAQ", nav_contact:"Contact",
 cta_quote:"Request a quote", cta_pricing:"See pricing",
