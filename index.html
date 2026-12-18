@@ -825,9 +825,9 @@ if(location.hash==='#privacy'){var d=document.getElementById('privacy');if(d){d.
 var end=new Date('2026-12-31T23:59:59+09:00').getTime();
 var ja=(document.documentElement.lang||'ja').indexOf('ja')===0;
 function tick(){var ms=end-Date.now();if(ms<=0){bar.hidden=true;return;}
-var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);
-cd.textContent=ja?('残り '+(d>0?d+'日 ':'')+h+'時間 '+m+'分'):('Ends in '+(d>0?d+'d ':'')+h+'h '+m+'m');}
-tick();setInterval(tick,30000);})();
+var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
+cd.textContent=ja?('残り '+(d>0?d+'日 ':'')+h+'時間 '+m+'分 '+s+'秒'):('Ends in '+(d>0?d+'d ':'')+h+'h '+m+'m '+s+'s');}
+tick();setInterval(tick,1000);})();
 </script>
 <div class="cookie-banner" id="cookieBanner" hidden>
   <div class="container">
