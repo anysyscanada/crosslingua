@@ -700,7 +700,7 @@ calc_type_label:"Document type", calc_type_regular:"Standard manuscript", calc_t
 calc_service_label:"Service", calc_words_label:"Word count", calc_rush_label:"Rush delivery (surcharge 20–50%)",
 calc_result_label:"Estimated fee: ", calc_rush_result_label:"With rush delivery: ",
 calc_note_flat:"Flat rate for abstracts (up to 400 words).", calc_note_over400:"Over 400 words, so the standard per-word rate applies.",
-calc_note_min:"The minimum charge of C$30 applies.",
+calc_note_min:"The minimum charge of C$30 applies.", calc_note_promo:"Holiday campaign: 25% off applied.",
 calc_disclaimer:"This is an estimate only. Your formal quote is confirmed before work begins, based on the content of your manuscript and your requested deadline. Whether rush delivery is possible is also confirmed with your quote.",
 voices_eyebrow:"Testimonials",
 voices_title:"What our clients say",
@@ -750,7 +750,7 @@ status_sending:"Sending…", status_ok:"Thank you — your request has been sent
 status_err:"Your request could not be sent. Please try again in a little while.",
 status_check:"Please check the following: name, email, service, message, and privacy consent."
 };
-const JA = {status_sending:"送信しています…", status_ok:"ありがとうございます。見積依頼を送信しました。原則として1営業日以内に返信いたします。", status_err:"送信できませんでした。お手数ですが、しばらくしてから再度お試しください。", status_check:"送信前に次の項目をご確認ください：お名前、メールアドレス、ご希望のサービス、メッセージ、プライバシーポリシーへの同意", calc_result_label:"目安料金：", calc_rush_result_label:"特急対応の場合：", calc_note_flat:"抄録の一律料金です。", calc_note_over400:"400ワードを超えるため、通常の単価で計算しています。", calc_note_min:"最低料金 C$30 を適用しています。"};
+const JA = {status_sending:"送信しています…", status_ok:"ありがとうございます。見積依頼を送信しました。原則として1営業日以内に返信いたします。", status_err:"送信できませんでした。お手数ですが、しばらくしてから再度お試しください。", status_check:"送信前に次の項目をご確認ください：お名前、メールアドレス、ご希望のサービス、メッセージ、プライバシーポリシーへの同意", calc_result_label:"目安料金：", calc_rush_result_label:"特急対応の場合：", calc_note_flat:"抄録の一律料金です。", calc_note_over400:"400ワードを超えるため、通常の単価で計算しています。", calc_note_min:"最低料金 C$30 を適用しています。", calc_note_promo:"年末年始キャンペーン25%OFF適用中です。"};
 document.querySelectorAll('[data-i18n]').forEach(el=>{ if(!(el.dataset.i18n in JA)) JA[el.dataset.i18n] = el.textContent; });
 let lang = 'en';
 const toggle = document.getElementById('langToggle');
@@ -829,6 +829,8 @@ if(location.hash==='#privacy'){var d=document.getElementById('privacy');if(d){d.
   if(!typeEl||!svcEl||!wordsEl) return;
   function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
   function show(cad,yen){ return 'C$'+fmt(cad)+(lang==='ja' ? '（約'+fmt(yen)+'円）' : ' (approx. ¥'+fmt(yen)+')'); }
+  var PROMO_END=new Date('2026-12-31T23:59:59+09:00').getTime();
+  var PROMO_MIN_FLOOR=true; /* true: C$30 minimum still applies during the campaign */
   function calc(){
     var w=parseInt(wordsEl.value,10);
     if(!w||w<1){ outEl.style.color='var(--muted)'; outEl.textContent=t('calc_result_label')+show(30,3300); rushOutEl.textContent=''; noteEl.textContent=''; return; }
@@ -841,7 +843,15 @@ if(location.hash==='#privacy'){var d=document.getElementById('privacy');if(d){d.
       if(isAbs) notes.push(t('calc_note_over400'));
       if(cad<30){ cad=30; yen=3300; notes.push(t('calc_note_min')); }
     }
-    outEl.textContent=t('calc_result_label')+show(cad,yen);
+    if(Date.now()<=PROMO_END){
+      var dcad=cad*0.75, dyen=yen*0.75;
+      if(PROMO_MIN_FLOOR && dcad<30){ dcad=30; dyen=3300; if(notes.indexOf(t('calc_note_min'))<0) notes.push(t('calc_note_min')); }
+      notes.push(t('calc_note_promo'));
+      outEl.innerHTML=t('calc_result_label')+show(dcad,dyen)+' <s style="color:var(--muted);font-size:14px">'+show(cad,yen)+'</s>';
+      cad=dcad; yen=dyen;
+    } else {
+      outEl.textContent=t('calc_result_label')+show(cad,yen);
+    }
     if(rushEl.checked){
       rushOutEl.textContent=t('calc_rush_result_label')+show(cad*1.2,yen*1.2)+(lang==='ja'?' 〜 ':' – ')+show(cad*1.5,yen*1.5);
     } else { rushOutEl.textContent=''; }
