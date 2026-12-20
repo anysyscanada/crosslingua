@@ -106,8 +106,9 @@ header{background:#fff;position:sticky;top:0;z-index:60;border-bottom:1px solid 
 .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:24px;color:var(--navy);letter-spacing:.3px}
 .brand span{color:var(--gold)}
 .brand small{display:block;font-family:system-ui,sans-serif;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
-.nav-links{display:flex;gap:4px;align-items:center}
-.nav-links a{color:var(--navy);padding:8px 10px;border-radius:6px;font-size:15px;font-weight:600}
+.nav-links{display:flex;gap:2px;align-items:center;flex-wrap:nowrap}
+.nav-links a{color:var(--navy);padding:8px 8px;border-radius:6px;font-size:15px;font-weight:600;white-space:nowrap}
+.brand{white-space:nowrap}
 .nav-links a:hover{background:var(--soft)}
 .btn{display:inline-block;background:var(--gold);color:#fff;padding:11px 18px;border-radius:6px;border:none;font-weight:700;cursor:pointer;font-size:15px}
 .btn:hover{background:var(--gold2)}
@@ -215,6 +216,12 @@ footer .brand{color:#fff}
 footer a{color:#fff}
 .docs{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .docs .feature{background:#fff}
+@media (max-width:1100px){
+ .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 20px 16px;box-shadow:0 14px 24px rgba(16,42,67,.08)}
+ .nav-links.open{display:flex}
+ .nav-toggle{display:block}
+ header .container{position:relative}
+}
 @media (max-width:960px){
  .hero{grid-template-columns:1fr}
  .grid-3,.pricing-cards,.guide .rowg{grid-template-columns:1fr}
@@ -222,10 +229,6 @@ footer a{color:#fff}
  .why{grid-template-columns:1fr}
  .sample .ba{grid-template-columns:1fr}
  .sample .arrow{transform:rotate(90deg);justify-self:center}
- .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 20px 16px;box-shadow:0 14px 24px rgba(16,42,67,.08)}
- .nav-links.open{display:flex}
- .nav-toggle{display:block}
- header .container{position:relative}
  .hero h1{font-size:27px}
 }
 @media (max-width:560px){.steps{grid-template-columns:1fr}}
@@ -271,7 +274,7 @@ footer a{color:#fff}
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
       <a href="#services" data-i18n="nav_services">Services</a>
       <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
-      <a href="#director" data-i18n="nav_director">Director's Message</a>
+      <a href="#director" data-i18n="nav_director">About</a>
       <a href="#process" data-i18n="nav_process">Process</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
@@ -642,7 +645,7 @@ const EN = {
 topbar_l:"English editing and translation for medical manuscripts, clinical documents, and pharmaceutical materials", topbar_r:"Contact",
 promo_text_a:"Holiday offer: ", promo_text_b:" all services for requests received by December 31 (discount applied to your quoted total)",
 brand_sub:"Medical Translation & Scientific Editing",
-nav_services:"Services", nav_pricing:"Pricing", nav_director:"Director's Message", nav_process:"Process", nav_faq:"FAQ", nav_contact:"Contact",
+nav_services:"Services", nav_pricing:"Pricing", nav_director:"About", nav_process:"Process", nav_faq:"FAQ", nav_contact:"Contact",
 cta_quote:"Request a quote", cta_pricing:"See pricing",
 hero_eyebrow:"Medical Translation · Proofreading · Scientific Editing",
 hero_title:"Your research, in English that is accurate — and understood.",
