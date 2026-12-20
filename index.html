@@ -245,6 +245,7 @@ footer a{color:#fff}
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
       <a href="#services" data-i18n="nav_services">サービス</a>
       <a href="#pricing" data-i18n="nav_pricing">料金</a>
+      <a href="#director" data-i18n="nav_director">代表メッセージ</a>
       <a href="#process" data-i18n="nav_process">ご利用の流れ</a>
       <a href="#faq" data-i18n="nav_faq">よくある質問</a>
       <a href="#contact" data-i18n="nav_contact">お問い合わせ</a>
@@ -492,6 +493,27 @@ footer a{color:#fff}
     </div>
   </section>
 
+  <section id="director">
+    <div class="eyebrow" data-i18n="director_eyebrow">Message from the Director</div>
+    <h2 data-i18n="director_title">代表メッセージ</h2>
+    <div class="card" style="margin-top:14px;border:2px solid var(--gold);background:#fdfaf2">
+      <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+        <div style="flex:0 0 auto;text-align:center">
+          <img src="images/director.jpg" alt="山本崇 / Takashi Yamamoto, Director of Cross Lingua Solutions" width="200" height="200" style="border-radius:12px;border:2px solid var(--gold);display:block">
+          <div style="margin-top:10px;font-weight:700;color:var(--navy)" data-i18n="director_name">山本 崇</div>
+          <div class="muted" style="font-size:14px" data-i18n="director_role">Cross Lingua Solutions 代表</div>
+        </div>
+        <div style="flex:1 1 300px;min-width:260px">
+          <p style="margin-top:0" data-i18n="director_p1">日本の研究者の皆様の成果は、世界の研究者に読まれる価値があります。しかし、優れた研究であっても、英語の壁のために正しく評価されないことがあります。私はその壁を取り除くお手伝いがしたいと考えています。</p>
+          <p data-i18n="director_p2">私は2004年から2009年まで、日本の大学病院で脳神経外科教授の秘書として学術論文の翻訳・編集に携わる傍ら、サンフレアアカデミーで医学翻訳を学びました。また、脳神経外科同時通訳団の研修会にも参加させていただきました。2009年にカナダへ移住してからは、バンクーバーを拠点にフリーランスの医学翻訳者・英文校正者として活動しています。</p>
+          <p data-i18n="director_p3">Cross Lingua Solutionsでは、一つひとつの原稿に丁寧に向き合うことを大切にしています。変更箇所には理由を添え、ご納得いただけるまで修正に対応いたします。お支払いは、仕上がりにご満足いただいてからで結構です。</p>
+          <p data-i18n="director_p4">皆様の研究が世界に届く、その一助となれれば幸いです。</p>
+          <img src="images/signature.png" alt="Takashi Yamamoto" style="height:54px;width:auto;display:block;margin-top:6px">
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="process">
     <div class="eyebrow" data-i18n="process_eyebrow">Process</div>
     <h2 data-i18n="process_title">ご利用の流れ</h2>
@@ -594,7 +616,7 @@ const EN = {
 topbar_l:"English editing and translation for medical manuscripts, clinical documents, and pharmaceutical materials", topbar_r:"Contact",
 promo_text_a:"Holiday offer: ", promo_text_b:" all services for requests received by December 31 (discount applied to your quoted total)",
 brand_sub:"Medical Translation & Scientific Editing",
-nav_services:"Services", nav_pricing:"Pricing", nav_process:"Process", nav_faq:"FAQ", nav_contact:"Contact",
+nav_services:"Services", nav_pricing:"Pricing", nav_director:"Director's Message", nav_process:"Process", nav_faq:"FAQ", nav_contact:"Contact",
 cta_quote:"Request a quote", cta_pricing:"See pricing",
 hero_eyebrow:"Medical Translation · Proofreading · Scientific Editing",
 hero_title:"Your research, in English that is accurate — and understood.",
@@ -653,6 +675,12 @@ w2_t:"Native editors & translators", w2_d:"Native editors and translators with s
 w3_t:"Confidentiality", w3_d:"Manuscripts you entrust to us are used only for the work itself and are never disclosed to third parties without your consent.",
 w4_t:"Clear delivery", w4_d:"Your document is delivered with a summary of the changes. Translation includes native proofreading at no charge.",
 w5_t:"International volunteer translation", w5_d:"Our translator is also a registered volunteer translator with Translators Without Borders (CLEAR Global), contributing to medical and humanitarian translation projects.",
+director_eyebrow:"Message from the Director", director_title:"A message from our director",
+director_p1:"The work of Japan's researchers deserves to be read by researchers around the world. Yet even excellent research can go unrecognized when language stands in the way. I want to help remove that barrier.",
+director_p2:"From 2004 to 2009, I worked as secretary to a professor of neurosurgery at a university hospital in Japan, translating and editing academic papers, while also studying medical translation at Sunflare Academy. I also took part in training sessions with a neurosurgery simultaneous interpretation group. Since moving to Canada in 2009, I have worked from Vancouver as a freelance medical translator and editor.",
+director_p3:"At Cross Lingua Solutions, every manuscript receives careful, personal attention. Changes come with explanations, revisions continue until you are satisfied, and payment is due only once you are pleased with the result.",
+director_p4:"I would be honoured to help your research reach the world.",
+director_name:"Takashi Yamamoto", director_role:"Director, Cross Lingua Solutions",
 process_eyebrow:"Process", process_title:"Process",
 step1_title:"Request a quote", step1_desc:"Contact us using the enquiry form, and tell us about the content of your manuscript and your deadline.",
 step2_title:"Confirm the quote & send your file", step2_desc:"After you confirm the quote, please send your file by email to the address we give you.",
