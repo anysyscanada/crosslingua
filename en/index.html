@@ -368,7 +368,7 @@ main h2{font-size:clamp(23px,2.6vw,34px)}main h3{font-size:clamp(18px,1.55vw,21p
 <body>
 <a id="top" aria-hidden="true"></a>
 <div class="topbar"><div class="container"><span data-i18n="topbar_l">English editing and translation for medical manuscripts, clinical documents, and pharmaceutical materials</span><span><a href="#contact" style="color:#fff"><span data-i18n="topbar_r">Contact</span></a></span></div></div>
-<div class="promo-bar" id="promoBar"><div class="container"><span><span id="promoTextA" data-i18n="promo_text_a">Holiday offer: </span><span class="promo-off" id="promoOff">25% OFF</span><span id="promoTextB" data-i18n="promo_text_b"> all services through December 31 JST (C$30 minimum after discount)</span></span><span class="promo-cd" id="promoCd"></span></div></div>
+<div class="promo-bar" id="promoBar"><div class="container"><span><span id="promoTextA" data-i18n="promo_text_a">Holiday offer: </span><span class="promo-off" id="promoOff">25% OFF</span><span id="promoTextB" data-i18n="promo_text_b"> all services through December 31 JST</span></span><span class="promo-cd" id="promoCd"></span></div></div>
 <header>
   <div class="container nav">
     <a class="brand" href="#top">Cross<span> </span>Lingua Solutions<small data-i18n="brand_sub">Medical Translation &amp; Scientific Editing</small></a>
@@ -737,7 +737,7 @@ main h2{font-size:clamp(23px,2.6vw,34px)}main h3{font-size:clamp(18px,1.55vw,21p
 document.getElementById('year').textContent = new Date().getFullYear();
 const EN = {
 topbar_l:"English editing and translation for medical manuscripts, clinical documents, and pharmaceutical materials", topbar_r:"Contact",
-promo_text_a:"Holiday offer: ", promo_text_b:" all services through December 31 JST (C$30 minimum after discount)",
+promo_text_a:"Holiday offer: ", promo_text_b:" all services through December 31 JST",
 brand_sub:"Medical Translation & Scientific Editing",
 nav_services:"Services", nav_pricing:"Pricing", nav_director:"About", nav_process:"Process", nav_faq:"FAQ", nav_contact:"Contact",
 cta_quote:"Request a quote", cta_pricing:"See pricing",
@@ -1023,7 +1023,7 @@ var ja=(document.documentElement.lang||'ja').indexOf('ja')===0;
 if(now>end1){var a=document.getElementById('promoTextA'),b=document.getElementById('promoTextB'),o=document.getElementById('promoOff');
 if(a)a.textContent=ja?'新春キャンペーン｜1月10日（日本時間）まで全サービス ':'New Year offer: ';
 if(o)o.textContent='20% OFF';
-if(b)b.textContent=ja?'（割引後の最低料金はC$30）':' all services through January 10 JST (C$30 minimum after discount)';}
+if(b)b.textContent=ja?'':' all services through January 10 JST';}
 var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
 cd.textContent=ja?('残り '+(d>0?d+'日 ':'')+h+'時間 '+m+'分 '+s+'秒'):('Ends in '+(d>0?d+'d ':'')+h+'h '+m+'m '+s+'s');}
 tick();setInterval(tick,1000);})();
